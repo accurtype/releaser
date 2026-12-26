@@ -1,6 +1,15 @@
+enablePrePostScripts: true
+engineStrict: true
 packages:
-    - packages/*/
-    - test-pkgs/*/
-    - config
-    - docs
-    - '!**/test/**'
+    # 各个 mono 包
+    - 'packages/*'
+    # 隔离配置文件夹的依赖环境
+    - 'config'
+    # 主网站
+    - 'docs'
+    # 测试包
+    - 'test-pkgs/*/'
+allowBuilds:
+    unrs-resolver: true
+    wasm-pack: true
+    esbuild: true
